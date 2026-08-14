@@ -5,7 +5,7 @@ name: Publish Docker image for R
 
 on:
   push:
-    tags: [ 'v*.*.*' ]
+    branches: [main]
 
 env:
   # Use docker.io for Docker Hub if empty
@@ -18,7 +18,7 @@ env:
 jobs:
   build:
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: write
@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
 
       # Install the cosign tool except on PR
       # https://github.com/sigstore/cosign-installer
