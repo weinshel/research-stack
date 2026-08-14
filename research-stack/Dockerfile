@@ -1,10 +1,10 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04-minimal
 
 RUN apt-get -q --no-allow-insecure-repositories update \
   && apt-get install --assume-yes --no-install-recommends \
   fish \
   texlive texlive-latex-extra \
-  texlive-publishers texlive-fonts-extra lmodern \
+  texlive-fonts-extra lmodern \
   latexmk latexdiff texlive-extra-utils \
   pandoc \
   r-base \

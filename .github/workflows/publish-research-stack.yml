@@ -1,24 +1,24 @@
 # builds a docker container and publishes it to GitHub packages
 # https://docs.github.com/en/actions/use-cases-and-examples/publishing-packages/publishing-docker-images#publishing-images-to-github-packages
 
-name: Publish Docker image for typeset container
+name: Publish Docker image for R
 
 on:
   push:
-    tags: [ 'v*.*.*' ]
+    branches: [main]
 
 env:
   # Use docker.io for Docker Hub if empty
   REGISTRY: ghcr.io
   # github.repository is <account>/<repo>
   # github.repository_owner is <account>
-  IMAGE_NAME: ${{ github.repository_owner }}/typeset
+  IMAGE_NAME: ${{ github.repository_owner }}/research-stack
 
 
 jobs:
   build:
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: write
@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
 
       # Install the cosign tool except on PR
       # https://github.com/sigstore/cosign-installer
@@ -68,7 +68,7 @@ jobs:
         id: build-and-push
         uses: docker/build-push-action@0565240e2d4ab88bba5387d719585280857ece09 # v5.0.0
         with:
-          context: typeset
+          context: research-stack
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
