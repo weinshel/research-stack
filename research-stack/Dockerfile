@@ -2,6 +2,7 @@ FROM ubuntu:26.04
 
 RUN apt-get -q --no-allow-insecure-repositories update \
   && apt-get install --assume-yes --no-install-recommends \
+  curl \
   fish \
   texlive texlive-latex-extra \
   texlive-fonts-extra lmodern \
@@ -17,7 +18,17 @@ RUN apt-get -q --no-allow-insecure-repositories update \
   libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev \
   && rm -rf /var/lib/apt/lists/*
 
-# install renv
+# uv
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# quarto
+ARG QUARTO_VERSION=1.10.18
+RUN curl -fsSL -o /tmp/quarto.deb \
+        "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.deb" \
+    && dpkg -i /tmp/quarto.deb \
+    && rm /tmp/quarto.deb
+
+# renv
 # needed to bootstrap installation of other dependencies
 RUN R -e "install.packages('renv')"
 
