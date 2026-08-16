@@ -2,20 +2,38 @@ FROM ubuntu:26.04
 
 RUN apt-get -q --no-allow-insecure-repositories update \
   && apt-get install --assume-yes --no-install-recommends \
+  cmake \
   curl \
   fish \
-  texlive texlive-latex-extra \
-  texlive-fonts-extra lmodern \
-  latexmk latexdiff texlive-extra-utils \
+  g++ \
+  gcc \
+  gfortran \
+  latexdiff \
+  latexmk \
+  libc6-dev \
+  libcurl4-openssl-dev \
+  libfontconfig1-dev \
+  libfreetype6-dev \
+  libfribidi-dev \
+  libharfbuzz-dev \
+  libjpeg-dev \
+  liblapack-dev \
+  libopenblas-dev \
+  libpng-dev \
+  libssl-dev \
+  libtiff5-dev \
+  libuv1-dev \
+  libx11-dev \
+  libxml2-dev \
+  lmodern \
+  make \
   pandoc \
   r-base \
-  make cmake gcc g++ libc6-dev gfortran \
-  libssl-dev libcurl4-openssl-dev \
-  libfontconfig1-dev \
-  liblapack-dev libopenblas-dev \
-  libxml2-dev zlib1g-dev \
-  libharfbuzz-dev libfribidi-dev \
-  libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev \
+  texlive-base \
+  texlive-latex-base \
+  fonts-linuxlibertine \
+  xz-utils \
+  zlib1g-dev \
   && rm -rf /var/lib/apt/lists/*
 
 # uv
