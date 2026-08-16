@@ -1,6 +1,19 @@
-# Dockerfiles
+# research-stack
 
-Dockerfiles for typesetting documents with TeX, using R, etc.
-See the subfolders for each Dockerfile and directions to use or run.
+Docker container for typesetting documents and using R.
+It includes a full LaTeX stack, R, and the libraries and build tools necessary to install common R packages.
 
-Some containers, e.g. `ghcr.io/weinshel/typeset`, are published as images.
+This container is designed for interactive use.
+Set it up using:
+
+```sh
+$ docker compose build
+$ docker volume create renv-cache
+```
+
+And run it using:
+
+```sh
+$ docker compose run --rm research-stack
+```
+
