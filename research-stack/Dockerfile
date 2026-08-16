@@ -23,8 +23,13 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # quarto
 ARG QUARTO_VERSION=1.10.18
-RUN curl -fsSL -o /tmp/quarto.deb \
-        "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.deb" \
+ARG TARGETARCH
+RUN case "${TARGETARCH}" in \
+      amd64|arm64) ;; \
+      *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
+    esac \
+    && curl -fsSL -o /tmp/quarto.deb \
+      "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-${TARGETARCH}.deb" \
     && dpkg -i /tmp/quarto.deb \
     && rm /tmp/quarto.deb
 
