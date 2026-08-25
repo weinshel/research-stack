@@ -31,7 +31,10 @@ RUN apt-get -q --no-allow-insecure-repositories update \
   r-base \
   texlive-base \
   texlive-latex-base \
-  fonts-linuxlibertine \
+  texlive-latex-recommended \
+  texlive-latex-extra \
+  texlive-science \
+  texlive-fonts-extra \
   xz-utils \
   zlib1g-dev \
   && rm -rf /var/lib/apt/lists/*
